@@ -8,7 +8,7 @@ public class GrafoMatrizController {
     }
 
     public String teste1() throws Exception {
-        String[] routers = new String[] {"A", "B", "C", "D"};
+        String[] routers = new String[] { "A", "B", "C", "D" };
         GrafoMatriz g = new GrafoMatriz(routers);
 
         g.link("A", "B");
@@ -20,8 +20,8 @@ public class GrafoMatrizController {
     }
 
     public String teste2() throws Exception {
-        String[] routers = new String[] {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"};
-        GrafoMatriz g = new GrafoMatriz(routers);
+        String[] routers = new String[] { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O" };
+        GrafoMatriz<String> g = new GrafoMatriz<>(routers);
 
         g.link("A", "B");
         g.link("A", "D");
