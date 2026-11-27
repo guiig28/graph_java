@@ -1,6 +1,7 @@
 package controller;
 
 import model.estrutura.grafo.GrafoMatriz;
+import controller.MenorCaminho;
 
 public class GrafoMatrizController {
     public GrafoMatrizController() {
@@ -9,14 +10,15 @@ public class GrafoMatrizController {
 
     public String teste1() throws Exception {
         String[] routers = new String[] { "A", "B", "C", "D" };
-        GrafoMatriz g = new GrafoMatriz(routers);
+        GrafoMatriz<String> g = new GrafoMatriz<>(routers);
+        MenorCaminho<String> menor = new MenorCaminho<>();
 
         g.link("A", "B");
         g.link("A", "D");
         g.link("B", "C");
         g.link("C", "D");
 
-        return g.toString();
+        return menor.procurar("A", "C", g).toString();
     }
 
     public String teste2() throws Exception {
