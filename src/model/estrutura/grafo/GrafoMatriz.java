@@ -12,7 +12,7 @@ public class GrafoMatriz<T> {
         this.matriz = new int[labels.length][labels.length];
         this.indice = new HashMap<T, Integer>();
 
-        for(int i = 0; i < labels.length; i++) 
+        for (int i = 0; i < labels.length; i++)
             this.indice.put(labels[i], i);
     }
 
@@ -23,42 +23,18 @@ public class GrafoMatriz<T> {
         this.matriz[j][i] = 1;
     }
 
-    public boolean contains(T label) {
-            for (T l : this.labels) {
-                if (label == l)
-                    return true;
-            }
+    public int[][] getGrafo() {
+        return this.matriz;
     }
 
-    public T[] melhorCaminho(T tInicio, T tFinal) {
-        // verificar se existem elementos
-        if (!this.contains(tInicio) || !this.contains(tFinal)) {
-            T[] empty = {};
-            return empty;
-        }
-
-        int bestCount;
-        List<T> bestRoute;
-      
-        int iInicio = this.indice.get(tInicio);
-        int iLast = this.indice.get(tFinal);
-        int iWay;
-
+    public T[] getLabel() {
+        return this.labels;
     }
 
-    @Override
-    public String toString() {
-        StringBuilder builder = new StringBuilder();
-
-        for(int i = 0; i < this.labels.length; i++) {
-            builder.append(this.labels[i]).append(": ");
-
-            for(int j = 0; j < this.labels.length; j++) {
-                if (this.matriz[i][j] == 1) 
-                    builder.append(this.labels[j]).append(" ");
-            }
-            builder.append("\n");
-        }
-        return builder.toString();
+    public int getIndice(T elemento) {
+        Integer i = this.indice.get(elemento);
+        if (i != null)
+            return i;
+        return -1;
     }
 }

@@ -7,14 +7,14 @@ public class GrafoLista<T> {
 
     // add: adiciona um novo elemento
     // has: verifica se existe um elemento específico
-    // size: retorna o número de elementos existentes 
+    // size: retorna o número de elementos existentes
     // toString: imprime na tela
 
-    public void add (T source) {
+    public void add(T source) {
         map.put(source, new LinkedList<T>());
-    } 
+    }
 
-    public void add (T source, T destination) {
+    public void add(T source, T destination) {
         if (!map.containsKey(source))
             add(source);
         if (!map.containsKey(destination))
@@ -37,9 +37,9 @@ public class GrafoLista<T> {
     }
 
     // não verificado
-    public T remove(T source) {
-        return map.remove(source);
-    } 
+    public void remove(T source) {
+        map.remove(source);
+    }
 
     @Override
     public String toString() {
@@ -50,7 +50,8 @@ public class GrafoLista<T> {
             for (T w : map.get(v)) {
                 builder.append(w.toString() + " ");
             }
-            builder.append("\n")
+            builder.append("\n");
         }
+        return builder.toString();
     }
 }
